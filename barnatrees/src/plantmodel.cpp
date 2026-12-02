@@ -186,13 +186,15 @@ QString PlantModel::wikiLink(int row) const
     QModelIndex sn_ix = this->index(row, record().indexOf("nom_ctf"));
     QString s = sn_ix.data().toString();
 	int p = -1;
-	if ((p = s.indexOf(" x ")) > -1) {
-		s = s.replace(p, 3, "_x_");
-	} else if ((p = s.indexOf(" ")) > -1) {
-		s = s.replace(p, 1, "_");
-	}
-	p = s.indexOf(" ");
-	if ( p > -1) {
+    if ((p = s.indexOf(" x ")) > -1) {
+        s = s.replace(p, 3, "_x_");
+    } else if ((p = s.indexOf(" × ")) > -1) {
+        s = s.replace(p, 3, "_×_");
+    } else if ((p = s.indexOf(" ")) > -1) {
+        s = s.replace(p, 1, "_");
+    }
+    p = s.indexOf(" ");
+    if ( p > -1) {
 		s = s.left(p);
 	}
     const QString linktype = settings.value("links", "Wikipedia").toString();

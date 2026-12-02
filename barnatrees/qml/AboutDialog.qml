@@ -86,6 +86,13 @@ Dialog {
                 onLinkActivated: Qt.openUrlExternally(link)
             }
 
+            Label {
+                width: root.availableWidth
+                text: "Map data from <a href='https://openstreetmap.org/copyright'>OpenStreetMap</a>."
+                wrapMode: Label.WordWrap
+                onLinkActivated: Qt.openUrlExternally(link)
+            }
+
             Repeater {
                 model: summaryModel
                 width: parent.availableWidth
