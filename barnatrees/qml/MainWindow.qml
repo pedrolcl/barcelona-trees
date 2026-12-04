@@ -442,22 +442,39 @@ ApplicationWindow {
             }
         }
 
+        Plugin {
+            id: osmOnline
+            name: "osm"
+            PluginParameter {
+                name: "osm.mapping.providersrepository.disabled"
+                value: "true"
+            }
+            PluginParameter {
+                name: "osm.useragent"
+                value: "barnatrees/0.0.7"
+            }
+            PluginParameter {
+                name: "osm.mapping.custom.host"
+                value: "https://tile.openstreetmap.org/%z/%x/%y.png"
+            }
+            PluginParameter {
+                name: "osm.mapping.custom.mapcopyright"
+                value: "<a href='https://openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+            }
+            PluginParameter {
+                name: "osm.mapping.custom.datacopyright"
+                value: "OpenStreetMap contributors (ODbL)"
+            }
+        }
+
         Map {
             id: map
             anchors.fill: parent
             maximumZoomLevel: zlBr.maximum
             minimumZoomLevel: zlBr.minimum
-            plugin: Plugin {
-                name: "osm"
-                PluginParameter {
-                    name: "osm.mapping.providersrepository.disabled"
-                    value: "true"
-                }
-                PluginParameter {
-                    name: "osm.mapping.providersrepository.address"
-                    value: "http://maps-redirect.qt.io/osm/5.8/"
-                }
-            }
+            plugin: osmOnline
+            activeMapType: supportedMapTypes[supportedMapTypes.length - 1]
+            copyrightsVisible: true
             center: window.defaultPosition
             zoomLevel: defaultZoom
             property geoCoordinate startCentroid

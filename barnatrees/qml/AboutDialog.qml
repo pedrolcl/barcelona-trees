@@ -58,9 +58,8 @@ Dialog {
                          + "This application includes software developed by the OpenSSL Project for use in "
                          + "the <a href='http://www.openssl.org/'>OpenSSL Toolkit</a>. This program is released under "
                          + "the GPL with the additional exemption that compiling, linking, and/or using OpenSSL is allowed.<br/>"
-                         + "This application contains source code from the <a href='https://www.7-zip.org'>7-zip</a> "
-                         + "and <a href='http://p7zip.sourceforge.net'>p7zip</a> projects and some classes from the "
-                         + "<a href='https://doc.qt.io/qtinstallerframework/'>Qt Installer Framework</a>.")
+                         + "This application contains source code from the <a href='https://github.com/antony-jr/QArchive'>QArchive</a> "
+                         + "project.")
                         .arg(qtversion);
                 wrapMode: Label.WordWrap
                 onLinkActivated: Qt.openUrlExternally(link)
@@ -82,6 +81,13 @@ Dialog {
                     + "and <b>Trees in the parks of the city of Barcelona</b>, "
                     + "under the therms of the <a href='https://creativecommons.org/licenses/by/4.0/'>"
                     + "Creative Commons Attribution 4.0 International (CC BY 4.0)</a> license.");
+                wrapMode: Label.WordWrap
+                onLinkActivated: Qt.openUrlExternally(link)
+            }
+
+            Label {
+                width: root.availableWidth
+                text: "Map data from <a href='https://openstreetmap.org/copyright'>OpenStreetMap</a>."
                 wrapMode: Label.WordWrap
                 onLinkActivated: Qt.openUrlExternally(link)
             }
